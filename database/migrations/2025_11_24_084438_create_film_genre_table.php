@@ -16,6 +16,8 @@ return new class extends Migration
 
             $table->foreignId('film_id')->constrained()->onDelete('cascade');
             $table->foreignId('genre_id')->constrained()->onDelete('cascade');
+            $table->unique(['film_id', 'genre_id']);
+
 
             $table->timestamps();
         });

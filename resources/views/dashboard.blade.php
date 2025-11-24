@@ -39,7 +39,7 @@
             @foreach ($latestFilms as $film)
                 <div class="col-md-4">
                     <div class="card h-100">
-                        <div class="card-img-container">
+                        <div class="card-img-container position-relative">
                             @if ($film->cover)
                                 <img src="{{ asset('storage/' . $film->cover) }}" alt="{{ $film->title }}">
                             @else
@@ -50,6 +50,11 @@
 
                             {{-- Overlay titolo --}}
                             <div class="card-overlay">{{ $film->title }}</div>
+
+                            {{-- Overlay descrizione --}}
+                            <div class="card-description-overlay">
+                                {{ $film->description }}
+                            </div>
 
                             {{-- Badge generi --}}
                             <div class="card-badges">
@@ -67,4 +72,35 @@
             @endforeach
         </div>
     </div>
+@endsection
+
+@section('styles')
+    <style>
+        .card-img-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-description-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 10px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            overflow-y: auto;
+        }
+
+        .card-img-container:hover .card-description-overlay {
+            opacity: 1;
+        }
+    </style>
 @endsection
