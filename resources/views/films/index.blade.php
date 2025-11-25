@@ -22,15 +22,12 @@
                                 </div>
                             @endif
 
-                            {{-- Overlay titolo --}}
                             <div class="card-overlay">{{ $film->title }}</div>
 
-                            {{-- Overlay descrizione --}}
                             <div class="card-description-overlay">
                                 {{ $film->description }}
                             </div>
 
-                            {{-- Badge generi --}}
                             <div class="card-badges">
                                 @foreach ($film->genres as $g)
                                     <span class="badge bg-info text-dark">{{ $g->name }}</span>
