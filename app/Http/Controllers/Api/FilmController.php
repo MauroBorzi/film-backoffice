@@ -10,7 +10,7 @@ class FilmController extends Controller
     // Lista film con generi
     public function index()
     {
-        $films = Film::with('genres')->get();
+        $films = Film::with('genres')->orderBy('created_at', 'desc')->get();
         return response()->json($films);
     }
 
