@@ -2,9 +2,10 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\FilmController;
+use App\Http\Controllers\Api\GenreController;
 
-// Lista tutti i film con i generi
+Route::get('/genres', [GenreController::class, 'index']);
+
 Route::get('/films', [FilmController::class, 'index']);
 
-// Dettaglio singolo film con i generi
 Route::get('/films/{film}', [FilmController::class, 'show']);
