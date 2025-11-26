@@ -29,7 +29,7 @@ class FilmController extends Controller
             'title' => 'required|max:255',
             'description' => 'nullable',
             'year' => 'nullable|digits:4|integer',
-            'cover' => 'nullable|image|max:2048', // controllo immagine fino a 2MB
+            'cover' => 'nullable|image|max:2048',
             'genres' => 'array|required',
         ]);
 
@@ -37,7 +37,7 @@ class FilmController extends Controller
 
         if ($request->hasFile('cover')) {
             $path = $request->file('cover')->store('covers', 'public');
-            $data['cover'] = $path; // salva il percorso relativo in DB
+            $data['cover'] = $path;
         }
 
         $film = Film::create($data);
@@ -81,6 +81,12 @@ class FilmController extends Controller
 
     public function destroy(Film $film)
     {
+        // elimina cover se esiste
+        if ($film->cover && Storage::disk('public')->exists($film->cover)) {
+            Storage::disk('public')->delete($film->cover);
+        }
+
+        // elimina il film dal database
         $film->delete();
 
         return redirect()->route('films.index')
