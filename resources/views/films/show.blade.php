@@ -4,22 +4,26 @@
 
 @section('content')
     <div class="container">
-        <div class="mb-4 d-flex justify-content-between align-items-center">
+        <div class="d-flex justify-content-between align-items-center mb-4">
             <h2>{{ $film->title }}</h2>
             <a href="{{ route('films.index') }}" class="btn btn-secondary">← Torna alla lista</a>
         </div>
 
-        <div class="row">
+        <div class="row g-4">
             <div class="col-md-4">
-                <div class="card">
+                <div class="card h-100">
+
                     <div class="card-img-container position-relative">
+
                         @if ($film->cover)
                             <img src="{{ asset('storage/' . $film->cover) }}" alt="{{ $film->title }}">
                         @else
-                            <div class="d-flex align-items-center justify-content-center h-100 w-100 text-muted p-4">
-                                Nessuna immagine disponibile
+                            <div class="d-flex align-items-center justify-content-center h-100 w-100 text-muted">
+                                Nessuna immagine
                             </div>
                         @endif
+
+                        <div class="card-overlay">{{ $film->title }}</div>
 
                         <div class="card-description-overlay">
                             {{ $film->description }}
@@ -31,6 +35,7 @@
                             @endforeach
                         </div>
                     </div>
+
                 </div>
             </div>
 
@@ -76,12 +81,13 @@
         .card-img-container {
             position: relative;
             overflow: hidden;
-            max-height: 450px;
         }
 
         .card-img-container img {
             width: 100%;
+            height: 300px;
             object-fit: cover;
+            display: block;
         }
 
         .card-description-overlay {
@@ -90,28 +96,40 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.75);
+            background: rgba(0, 0, 0, 0.7);
             color: #fff;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 10px;
             text-align: center;
+            padding: 10px;
             opacity: 0;
             transition: opacity 0.3s ease;
+            overflow-y: auto;
         }
 
         .card-img-container:hover .card-description-overlay {
             opacity: 1;
         }
 
+        .card-overlay {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 5px;
+            background: rgba(0, 0, 0, 0.6);
+            color: #fff;
+            text-align: center;
+            font-weight: bold;
+        }
+
         .card-badges {
             position: absolute;
-            bottom: 10px;
-            left: 10px;
+            top: 5px;
+            left: 5px;
             display: flex;
             flex-wrap: wrap;
-            gap: 5px;
+            gap: 3px;
         }
     </style>
 @endsection

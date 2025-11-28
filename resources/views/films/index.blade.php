@@ -14,29 +14,30 @@
                 <div class="col-md-3">
                     <div class="card h-100">
 
-                        <a href="{{ route('films.show', $film) }}" class="card-img-link">
-                            <div class="card-img-container position-relative">
-                                @if ($film->cover)
-                                    <img src="{{ asset('storage/' . $film->cover) }}" alt="{{ $film->title }}">
-                                @else
-                                    <div class="d-flex align-items-center justify-content-center h-100 w-100 text-muted">
-                                        Nessuna immagine
-                                    </div>
-                                @endif
+                        <div class="card-img-container position-relative">
 
-                                <div class="card-overlay">{{ $film->title }}</div>
+                            <a href="{{ route('films.show', $film) }}" class="stretched-link"></a>
 
-                                <div class="card-description-overlay">
-                                    {{ $film->description }}
+                            @if ($film->cover)
+                                <img src="{{ asset('storage/' . $film->cover) }}" alt="{{ $film->title }}">
+                            @else
+                                <div class="d-flex align-items-center justify-content-center h-100 w-100 text-muted">
+                                    Nessuna immagine
                                 </div>
+                            @endif
 
-                                <div class="card-badges">
-                                    @foreach ($film->genres as $g)
-                                        <span class="badge bg-info text-dark">{{ $g->name }}</span>
-                                    @endforeach
-                                </div>
+                            <div class="card-overlay">{{ $film->title }}</div>
+
+                            <div class="card-description-overlay">
+                                {{ $film->description }}
                             </div>
-                        </a>
+
+                            <div class="card-badges">
+                                @foreach ($film->genres as $g)
+                                    <span class="badge bg-info text-dark">{{ $g->name }}</span>
+                                @endforeach
+                            </div>
+                        </div>
 
                         <div class="card-body d-flex flex-column">
                             <p class="card-text text-muted">Anno: {{ $film->year }}</p>
@@ -60,6 +61,7 @@
     </div>
 @endsection
 
+
 @section('styles')
     <style>
         .card-img-container {
@@ -67,10 +69,10 @@
             overflow: hidden;
         }
 
-        .card-img-link {
-            display: block;
-            color: inherit;
-            text-decoration: none;
+        .card-img-container img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
         }
 
         .card-description-overlay {
@@ -93,6 +95,24 @@
 
         .card-img-container:hover .card-description-overlay {
             opacity: 1;
+        }
+
+        .card-badges {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .card-img-container>.stretched-link::after {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            content: "";
         }
     </style>
 @endsection
