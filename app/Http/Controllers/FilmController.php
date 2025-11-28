@@ -17,6 +17,11 @@ class FilmController extends Controller
         return view('films.index', compact('films'));
     }
 
+    public function show(Film $film)
+    {
+        return view('films.show', compact('film'));
+    }
+
     public function create()
     {
         $genres = Genre::all();
